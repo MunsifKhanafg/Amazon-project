@@ -1,11 +1,11 @@
 
- // Generate html
+// Generate html
 
- let htmlProducts='';
- allProducts.forEach((products) =>{
-    htmlProducts += 
-    
-            `<div class="product-container">
+let htmlProducts = '';
+allProducts.forEach((products) => {
+    htmlProducts +=
+
+        `<div class="product-container">
                 <div class="product-image-container">
                     <img class="product-image"
                     src="${products.image}">
@@ -18,18 +18,19 @@
 
                 <div class="product-rating-container">
                     <img class="product-rating-stars"
-                    src="images/ratings/rating-${products.rating.stars *10}.png">
+                    src="images/ratings/rating-${products.rating.stars * 10}.png">
                     <div class="product-rating-count link-primary">
                    ${products.rating.count}
                     </div>
                 </div>
 
                 <div class="product-price">
-                    $${(products.priceCents /100).toFixed(2) }
+                    $${(products.priceCents / 100).toFixed(2)}
                 </div>
 
                 <div class="product-quantity-container">
-                    <select>
+                    <select class="js-quantity-selector-${products.id}">
+
                     <option selected value="1">1</option>
                     <option value="2">2</option>
                     <option value="3">3</option>
@@ -54,40 +55,53 @@
                     Add to Cart
                 </button>
                 </div>`
-              
- });
 
- document.querySelector('.products-grid ').innerHTML = htmlProducts;
-  document.querySelectorAll('.add-to-cart-button').forEach((button) =>{
-    button.addEventListener('click',()=>{
-        const productId = button.dataset.productId;
-        let machingItem='';
-                cart.forEach((items)=>{
-            if(productId === items.productId){
-                  machingItem= items;
-            }
-       })
-       if(machingItem){
-         machingItem.quantity++
-       }
-       else{
-         
-                cart.push({
-        productId:productId,
-        quantity:1
-                })
-            }
-           
+});
+
+document.querySelector('.products-grid ').innerHTML = htmlProducts;
+document.querySelectorAll('.add-to-cart-button').forEach((button) => {
+    button.addEventListener('click', () => {
+        const productId = button.dataset.productName;
     
-     let cartquantity=0;
-       cart.forEach((item) => {
-        cartquantity +=item.quantity;
+    const quantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
 
-       });
-       document.querySelector('.cart-quantity').innerHTML = cartquantity;
-          });
+
+    const quantity = Number(quantitySelector.value);
+
+
+        let machingItem = '';
+        cart.forEach((items) => {
+            if (productId === items.productId) {
+                 machingItem=items;
+            }
+    })
+    if(machingItem){
+        machingItem.quantity=quantity;
+    }
+
+             else {
+                
+            cart.push({
+                productId: productId,
+                
+                quantity: quantity
+             })
+        }
+        
       
-         
-  });
-  
+       
+
+
+        let cartquantity = 0;
+        cart.forEach((item) => {
+            cartquantity += item.quantity;
+
+        });
+        document.querySelector('.cart-quantity').innerHTML = cartquantity;
+     
+    });
+
+
+});
+
 
