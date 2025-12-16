@@ -209,3 +209,14 @@
   margin-top: 11px;
   margin-bottom: 15px;
 }
+.js-link-primary{
+  display: none;
+ 
+}
+.js-display-updatequantity{
+  display: inline-block;
+}
+.link-primary input {
+  width: 30px; 
+  margin-left: 10px;
+}
